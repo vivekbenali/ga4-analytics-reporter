@@ -1,0 +1,14 @@
+
+# Credentials — NEVER commit these
+service_account.json
+*.json
+!package.json
+
+# Generated output
+*.pdf
+__pycache__/
+*.pyc
+.env
+.DS_Store
+venv/
+.venv/
