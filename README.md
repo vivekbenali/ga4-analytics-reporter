@@ -61,18 +61,45 @@ pip install -r requirements.txt
 
 ## Usage
 
-### Pull data + print report
+### Install the `ga4` CLI command (one-time setup)
+
+```bash
+sudo cp ga4 /usr/local/bin/ga4
+```
+
+Now you can run `ga4` from anywhere in the terminal.
+
+### Commands
+
+```bash
+ga4 report        # Pull data and print terminal report
+ga4 pdf           # Generate PDF from last saved data
+ga4 run           # Pull data + generate PDF in one step
+ga4 help          # Show help
+```
+
+### Examples
+
+```bash
+# Quickest way — set your property ID once
+export GA4_PROPERTY_ID=123456789
+ga4 run
+
+# One-liner with all options
+GA4_PROPERTY_ID=123456789 GA4_REPORT_NAME="Acme Corp" GA4_DAYS=30 ga4 run
+
+# Just the terminal report, no PDF
+GA4_PROPERTY_ID=123456789 ga4 report
+
+# Just regenerate the PDF from existing data
+GA4_REPORT_NAME="Acme Corp" ga4 pdf
+```
+
+### Without the CLI (direct Python)
 
 ```bash
 GA4_PROPERTY_ID=123456789 python3 ga4_report.py
-```
-
-### Generate PDF
-
-```bash
-GA4_PROPERTY_ID=123456789 \
-GA4_REPORT_NAME="Acme Corp" \
-python3 generate_pdf_report.py
+GA4_PROPERTY_ID=123456789 GA4_REPORT_NAME="Acme Corp" python3 generate_pdf_report.py
 ```
 
 ### All options
