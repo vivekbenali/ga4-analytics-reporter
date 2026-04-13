@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""
+ga4 — CLI entry point for GA4 Analytics Reporter
+
+Usage:
+    ga4 report      Pull data and print terminal report
+    ga4 pdf         Generate PDF from last saved data
+    ga4 run         Pull data + generate PDF in one step
+    ga4 help        Show this help message
+
+Examples:
+    ga4 report
+    ga4 run
+    GA4_PROPERTY_ID=123456789 ga4 run
+    GA4_PROPERTY_ID=123456789 GA4_REPORT_NAME="Acme Corp" GA4_DAYS=30 ga4 run
+
+Environment variables:
+    GA4_PROPERTY_ID    Numeric GA4 property ID (required)
+    GA4_CREDENTIALS    Path to service_account.json (default: ./service_account.json)
+    GA4_DAYS           Days of data to pull (default: 90)
+    GA4_REPORT_NAME    Site/client name shown on PDF cover (default: My Website)
+"""
+
+import sys
+import os
+import subprocess
+
+# Resolve the directory where this script lives (the repo root)
+SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
+
+
+def run_script(name):
+    result = subprocess.run(
+        [sys.executable, os.path.join(SCRIPT_DIR, name)],
+        env=os.environ.copy()
+    )
+    return result.returncode
+
+
+def show_help():
+    print(__doc__)
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "help"
+
+    if cmd == "report":
+        sys.exit(run_script("ga4_report.py"))
+
+    elif cmd == "pdf":
+        sys.exit(run_script("generate_pdf_report.py"))
+
+    elif cmd == "run":
+        rc = run_script("ga4_report.py")
+        if rc != 0:
+            sys.exit(rc)
+        sys.exit(run_script("generate_pdf_report.py"))
+
+    elif cmd in ("help", "--help", "-h"):
+        show_help()
+
+    else:
+        print(f"[ERROR] Unknown command: '{cmd}'")
+        print("Run 'ga4 help' to see available commands.")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
